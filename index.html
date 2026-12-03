@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Listen to voiceover, narration, commercial, jingle, announcement, documentary and voice acting samples from Voice Of Victor." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Voice Of Victor — Bringing Words to Life</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
@@ -32,7 +35,9 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
       <a href="#home" class="font-display text-sm uppercase tracking-[.18em] sm:text-base">Voice Of <span class="text-neon-400">Victor</span></a>
       <nav class="hidden items-center gap-7 text-sm text-bone/70 sm:flex" aria-label="Main navigation">
-        <a class="hover:text-neon-300" href="#samples">Samples</a><a class="hover:text-neon-300" href="#services">Services</a><a class="hover:text-neon-300" href="#contact">Contact</a>
+        <a class="hover:text-neon-300" href="#demos">Samples</a>
+        <a class="hover:text-neon-300" href="#services">Services</a>
+        <a class="hover:text-neon-300" href="#contact">Contact</a>
       </nav>
       <a class="rounded-full bg-neon-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-neon-300" href="https://wa.me/2348037924679" target="_blank" rel="noopener noreferrer">Book Victor</a>
     </div>
@@ -47,14 +52,14 @@
           <h1 class="mt-7 font-display text-6xl leading-[.98] sm:text-7xl lg:text-8xl">Voice Of <span class="block italic text-neon-300">Victor</span></h1>
           <p class="mt-5 font-display text-2xl italic text-neon-300/90">Bringing words to life.</p>
           <p class="mt-5 max-w-2xl text-base leading-relaxed text-bone/65 sm:text-lg">From compelling commercials and narration to vibrant jingles and character performances, hear the voice behind the story.</p>
-          <a href="#samples" class="mt-8 inline-flex items-center gap-2 rounded-full bg-neon-500 px-6 py-3.5 font-semibold text-navy-950 hover:bg-neon-300"><i data-lucide="headphones" class="h-5 w-5"></i>Listen to voice samples</a>
+          <a href="#demos" class="mt-8 inline-flex items-center gap-2 rounded-full bg-neon-500 px-6 py-3.5 font-semibold text-navy-950 hover:bg-neon-300"><i data-lucide="headphones" class="h-5 w-5"></i>Listen to voice samples</a>
           <p class="mt-4 text-xs text-bone/40">Choose a sample and press play. Audio will not start until you do.</p>
         </div>
         <div class="hidden justify-center lg:col-span-4 lg:flex"><div class="flex h-56 w-56 items-center justify-center rounded-full glass"><i data-lucide="mic-2" class="h-24 w-24 text-neon-300"></i></div></div>
       </div>
     </section>
 
-    <section id="samples" class="border-y border-neon-500/10 bg-white/[.015] py-20 sm:py-28">
+    <section id="demos" class="border-y border-neon-500/10 bg-white/[.015] py-20 sm:py-28">
       <div class="mx-auto max-w-5xl px-5 sm:px-8">
         <div class="max-w-2xl">
           <p class="text-xs uppercase tracking-[.25em] text-neon-400">The demo reel</p>
@@ -103,7 +108,7 @@
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Files are in the repository root. Audio waits until a visitor presses play.
+    // MP3 files are stored at the repository root.
     const demos = [
       { title: 'Vocal Documentary', sample: 'Abeokuta City', category: 'Vocal Documentary', file: 'Abeokuta%20City.mp3' },
       { title: 'Jingle', sample: 'Attraction', category: 'Jingle', file: 'Attraction%20_141836298.mp3' },
