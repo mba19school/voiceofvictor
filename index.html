@@ -72,12 +72,14 @@
         <p class="text-xs uppercase tracking-[.25em] text-neon-400">What I do</p>
         <h2 class="mt-3 font-display text-4xl sm:text-5xl">A voice for every story</h2>
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Narration & documentaries</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Engaging, clear storytelling for documentaries, health content and more.</p></article>
-          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Commercials & jingles</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Memorable brand reads and energetic audio that connect with listeners.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Narration</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Engaging, clear storytelling for documentaries, health content and more.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Commercial</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Memorable brand reads and energetic audio that connect with listeners.</p></article>
           <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Announcements</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Polished, confident delivery for programmes, events and public information.</p></article>
-          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voice acting</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Character, dramatic and expressive performances tailored to your script.</p></article>
-          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voiceover contests</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Contest entries and showcase performances with a distinctive delivery.</p></article>
-          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Custom projects</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Have a brief in mind? Let's find the right sound for it.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Jingle</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Catchy, energetic vocal performances for memorable jingles.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voiceover Contest</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Contest entries and showcase performances with a distinctive delivery.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Vocal Documentary</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Expressive documentary narration that brings real stories to life.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voice Acting</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Character, dramatic and expressive performances tailored to your script.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voiceover</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Professional voiceover delivery for your project or campaign.</p></article>
         </div>
       </div>
     </section>
@@ -101,16 +103,16 @@
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Files are in the repository root. Audio intentionally waits for a visitor to press play.
+    // Files are in the repository root. Audio waits until a visitor presses play.
     const demos = [
-      { title: 'Abeokuta City', category: 'Vocal Documentary', file: 'Abeokuta%20City.mp3' },
-      { title: 'Attraction', category: 'Jingle', file: 'Attraction%20_141836298.mp3' },
-      { title: 'Guinness Commercial', category: 'Commercial', file: 'Guinness%20Commercial%20_1.mp3' },
-      { title: 'One Night with the King', category: 'Voice Acting', file: 'One%20night%20with%20the%20King.mp3' },
-      { title: 'Programme Announcer', category: 'Announcements', file: 'Programme%20Announcer.mp3' },
-      { title: 'Voiceover Contest', category: 'Voiceover Contest', file: 'VOVContest_141620396.mp3' },
-      { title: 'Moments of Health', category: 'Narration', file: 'Victor_Moments_of_health.mp3' },
-      { title: 'English — Nigeria', category: 'Voiceover', file: 'Victor_Ogu_English_Nigeria.mp3' }
+      { title: 'Vocal Documentary', sample: 'Abeokuta City', category: 'Vocal Documentary', file: 'Abeokuta%20City.mp3' },
+      { title: 'Jingle', sample: 'Attraction', category: 'Jingle', file: 'Attraction%20_141836298.mp3' },
+      { title: 'Commercial', sample: 'Guinness Commercial', category: 'Commercial', file: 'Guinness%20Commercial%20_1.mp3' },
+      { title: 'Voice Acting', sample: 'One Night with the King', category: 'Voice Acting', file: 'One%20night%20with%20the%20King.mp3' },
+      { title: 'Announcements', sample: 'Programme Announcer', category: 'Announcements', file: 'Programme%20Announcer.mp3' },
+      { title: 'Voiceover Contest', sample: 'Contest Entry', category: 'Voiceover Contest', file: 'VOVContest_141620396.mp3' },
+      { title: 'Narration', sample: 'Moments of Health', category: 'Narration', file: 'Victor_Moments_of_health.mp3' },
+      { title: 'Voiceover', sample: 'English — Nigeria', category: 'Voiceover', file: 'Victor_Ogu_English_Nigeria.mp3' }
     ];
 
     const list = document.getElementById('demo-list');
@@ -122,8 +124,7 @@
 
     function formatTime(seconds) {
       if (!Number.isFinite(seconds)) return '0:00';
-      const mins = Math.floor(seconds / 60);
-      return `${mins}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+      return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
     }
 
     function renderFilters() {
@@ -147,15 +148,15 @@
           <div class="flex items-center gap-4">
             <button type="button" class="play-btn flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neon-500 text-navy-950 hover:bg-neon-300" aria-label="Play ${demo.title}"><i data-lucide="play" class="h-5 w-5"></i></button>
             <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2"><h3 class="font-display text-xl">${demo.title}</h3><span class="rounded-full border border-neon-500/30 px-2.5 py-1 text-[10px] uppercase tracking-wider text-neon-300">${demo.category}</span></div>
+              <div class="flex flex-wrap items-center gap-2"><h3 class="font-display text-xl">${demo.title}</h3><span class="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-bone/50">${demo.sample}</span></div>
               <div class="mt-3 flex items-center gap-3"><input class="audio-progress h-1 min-w-0 flex-1 cursor-pointer" type="range" min="0" max="1000" value="0" aria-label="Seek ${demo.title}" /><span class="time-label w-24 shrink-0 text-right text-xs tabular-nums text-bone/45">0:00 / 0:00</span></div>
               <p class="error-label mt-2 hidden text-xs text-rose-300">This audio could not be loaded. Please try again later.</p>
             </div>
           </div>
         `;
+
         const audio = new Audio(demo.file);
         audio.preload = 'none';
-        audio.controls = false;
         const playButton = card.querySelector('.play-btn');
         const progress = card.querySelector('.audio-progress');
         const timeLabel = card.querySelector('.time-label');
