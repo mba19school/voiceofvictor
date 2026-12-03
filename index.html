@@ -105,7 +105,7 @@
   <footer class="py-8 text-center text-xs text-bone/40">© <span id="year"></span> Voice Of Victor · Bringing words to life.</footer>
 
   <script>
-    lucide.createIcons();
+    window.lucide && window.lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // MP3 files are stored at the repository root.
@@ -180,7 +180,7 @@
           playButton.setAttribute('aria-label', `Play ${demo.title}`);
           card.classList.remove('ring-1', 'ring-neon-400/60');
           status.textContent = `${demo.title} finished.`;
-          lucide.createIcons();
+          window.lucide && window.lucide.createIcons();
         });
         audio.addEventListener('error', () => {
           errorLabel.classList.remove('hidden');
@@ -205,7 +205,7 @@
             playButton.setAttribute('aria-label', `Pause ${demo.title}`);
             card.classList.add('ring-1', 'ring-neon-400/60');
             status.textContent = `Now playing: ${demo.title}`;
-            lucide.createIcons();
+            window.lucide && window.lucide.createIcons();
           } catch (error) {
             status.textContent = `Could not play “${demo.title}”. Please try again.`;
           }
@@ -215,7 +215,7 @@
           playButton.innerHTML = '<i data-lucide="play" class="h-5 w-5"></i>';
           playButton.setAttribute('aria-label', `Play ${demo.title}`);
           card.classList.remove('ring-1', 'ring-neon-400/60');
-          lucide.createIcons();
+          window.lucide && window.lucide.createIcons();
         });
         progress.addEventListener('input', () => {
           if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -225,7 +225,7 @@
         });
         list.appendChild(card);
       });
-      lucide.createIcons();
+      window.lucide && window.lucide.createIcons();
     }
 
     renderFilters();
