@@ -1,708 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Voice Of Victor — Bringing Words to Life</title>
-<meta name="description" content="Voice Of Victor — deep, clear, impactful voiceover artistry for commercials, narration, audiobooks, corporate and announcements." />
-
-<!-- Tailwind CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Lucide Icons -->
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-<!-- Google Fonts: Fraunces (display) + Plus Jakarta Sans (body/UI) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: {
-            950: '#060815',
-            900: '#0A0D1F',
-            800: '#10142B',
-            700: '#171C3A',
-            600: '#212749',
-          },
-          neon: {
-            300: '#D6C2FF',
-            400: '#B383FF',
-            500: '#9D5CFF',
-            600: '#7C3AED',
-            700: '#5B21B6',
-          },
-          mint: {
-            300: '#99F6E4',
-            400: '#5EEAD4',
-            500: '#2DD4BF',
-          },
-          bone: '#E8E9F5',
-        },
-        fontFamily: {
-          display: ['"Fraunces"', 'serif'],
-          body: ['"Plus Jakarta Sans"', 'sans-serif'],
-        },
-      },
-    },
-  }
-</script>
-
-<style>
-  :root{
-    --neon: #9D5CFF;
-    --neon-bright: #D6C2FF;
-    --mint: #5EEAD4;
-    --navy: #060815;
-  }
-  *{ scroll-behavior: smooth; }
-  body{
-    background-color: var(--navy);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: #F3EFE4;
-  }
-  .font-display{ font-family: 'Fraunces', serif; }
-
-  ::selection{ background: var(--neon); color: #0B0C0F; }
-
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
-    outline: 2px solid var(--neon-bright);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  .grain{
-    position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .wave-bars{ display:flex; align-items:center; gap: 4px; }
-  .wave-bars .bar{
-    width: 3px;
-    border-radius: 2px;
-    background: linear-gradient(to top, var(--neon) 0%, var(--mint) 100%);
-    transform-origin: center;
-    animation: barpulse 1.4s ease-in-out infinite;
-  }
-  @keyframes barpulse{
-    0%, 100% { transform: scaleY(.35); opacity:.55; }
-    50% { transform: scaleY(1); opacity: 1; }
-  }
-  .wave-bars.paused .bar{ animation-play-state: paused; opacity:.35; transform: scaleY(.25); }
-
-  .hero-wave rect{
-    animation: heroWave 2.6s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  @keyframes heroWave{
-    0%, 100% { transform: scaleY(.3); }
-    50% { transform: scaleY(1); }
-  }
-
-  @keyframes spin-slow{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
-  .spin-slow{ animation: spin-slow 22s linear infinite; }
-
-  @keyframes breathe{
-    0%, 100% { opacity: .45; transform: scale(1); }
-    50% { opacity: .8; transform: scale(1.06); }
-  }
-  .breathe{ animation: breathe 5s ease-in-out infinite; }
-
-  .glass{
-    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
-    border: 1px solid rgba(157,92,255,0.16);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-  .glass-card{ transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .4s ease, box-shadow .5s ease; }
-  .glass-card:hover{
-    transform: translateY(-6px) scale(1.015);
-    border-color: rgba(157,92,255,0.55);
-    box-shadow: 0 24px 60px -20px rgba(157,92,255,0.35);
-  }
-
-  .btn-scale{ transition: transform .18s ease, box-shadow .3s ease, background-color .3s ease; }
-  .btn-scale:active{ transform: scale(.96); }
-
-  .divider-wave{
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(157,92,255,.5), transparent);
-  }
-
-  .text-gradient-neon{
-    background: linear-gradient(100deg, #5EEAD4, #9D5CFF 55%, #5B21B6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .marquee-track{
-    display:flex; width: max-content;
-    animation: marquee 26s linear infinite;
-  }
-  @keyframes marquee{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
-
-  .scrub-fill{ transition: width .2s linear; }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  }
-
-  input, textarea{
-    background: rgba(255,255,255,0.03);
-  }
-  input::placeholder, textarea::placeholder{ color: #6b6a66; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Listen to voiceover, narration, commercial, jingle, announcement, documentary and voice acting samples from Voice Of Victor." />
+  <title>Voice Of Victor — Bringing Words to Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      navy: { 950: '#060815', 900: '#0A0D1F', 800: '#10142B' },
+      neon: { 300: '#D6C2FF', 400: '#B383FF', 500: '#9D5CFF', 700: '#5B21B6' },
+      mint: { 400: '#5EEAD4' }, bone: '#E8E9F5'
+    }, fontFamily: { display: ['Fraunces', 'serif'], body: ['Plus Jakarta Sans', 'sans-serif'] } } } };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #060815; color: #E8E9F5; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Fraunces', serif; }
+    .glass { background: linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); border: 1px solid rgba(157,92,255,.2); backdrop-filter: blur(14px); }
+    .audio-progress { accent-color: #9D5CFF; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #D6C2FF; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
 </head>
-
-<body class="antialiased selection:bg-neon-500">
-
-  <!-- ============ NAV ============ -->
-  <header class="fixed top-0 inset-x-0 z-50">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="mt-4 flex items-center justify-between rounded-2xl glass px-5 py-3 lg:px-7">
-        <a href="#top" class="flex items-center gap-3 group">
-          <span class="relative flex h-9 w-9 items-center justify-center rounded-full border border-neon-500/40 bg-navy-800">
-            <i data-lucide="mic-2" class="h-4 w-4 text-neon-400"></i>
-          </span>
-          <span class="font-display text-[15px] tracking-[0.18em] uppercase text-bone">Voice Of <span class="text-neon-400">Victor</span></span>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-9 text-sm text-bone/70">
-          <a href="#services" class="hover:text-neon-300 transition-colors">Services</a>
-          <a href="#demos" class="hover:text-neon-300 transition-colors">Demos</a>
-          <a href="#tone" class="hover:text-neon-300 transition-colors">Sound</a>
-          <a href="#contact" class="hover:text-neon-300 transition-colors">Contact</a>
-        </nav>
-
-        <a href="https://wa.me/2348037924679?text=Hi%20Victor%2C%20I%27d%20like%20to%20book%20a%20voiceover%20session."
-           target="_blank" rel="noopener"
-           class="btn-scale inline-flex items-center gap-2 rounded-full bg-neon-500 hover:bg-neon-400 px-5 py-2.5 text-sm font-semibold text-navy-950 shadow-lg shadow-neon-500/20">
-          <i data-lucide="calendar-check" class="h-4 w-4"></i>
-          <span class="hidden sm:inline">Book Now</span>
-        </a>
-      </div>
+<body class="antialiased">
+  <header class="sticky top-0 z-30 border-b border-neon-500/10 bg-navy-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#home" class="font-display text-sm uppercase tracking-[.18em] sm:text-base">Voice Of <span class="text-neon-400">Victor</span></a>
+      <nav class="hidden items-center gap-7 text-sm text-bone/70 sm:flex" aria-label="Main navigation">
+        <a class="hover:text-neon-300" href="#samples">Samples</a><a class="hover:text-neon-300" href="#services">Services</a><a class="hover:text-neon-300" href="#contact">Contact</a>
+      </nav>
+      <a class="rounded-full bg-neon-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-neon-300" href="https://wa.me/2348037924679" target="_blank" rel="noopener noreferrer">Book Victor</a>
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
-  <section id="top" class="relative overflow-hidden pt-40 pb-28 lg:pt-52 lg:pb-36">
-    <div class="grain"></div>
-    <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[560px] w-[560px] rounded-full bg-neon-500/25 blur-[140px] breathe"></div>
-    <div class="pointer-events-none absolute top-20 -right-20 h-[380px] w-[380px] rounded-full bg-mint-400/10 blur-[120px]"></div>
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(157,92,255,0.09),transparent_60%)]"></div>
-
-    <svg class="hero-wave pointer-events-none absolute inset-x-0 bottom-0 w-full h-40 lg:h-56 opacity-[0.22]" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="waveGrad" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="#9D5CFF" stop-opacity="0"/>
-          <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g fill="url(#waveGrad)"></g>
-    </svg>
-
-    <div class="relative mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="grid lg:grid-cols-12 gap-14 items-center">
-
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 rounded-full border border-neon-500/30 bg-neon-500/5 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-neon-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-mint-400 animate-pulse"></span>
-            Now booking sessions
-          </div>
-
-          <h1 class="mt-7 font-display text-[13vw] leading-[0.95] sm:text-6xl lg:text-[5.2rem] tracking-tight text-bone">
-            Voice Of
-            <span class="block text-gradient-neon italic">Victor</span>
-          </h1>
-
-          <p class="mt-6 font-display italic text-xl sm:text-2xl text-neon-300/90">
-            Bringing words to life.
-          </p>
-
-          <p class="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-bone/65">
-            Deep, clear, impactful. Your story, my voice, real connection —
-            modern sound, global appeal, timeless delivery.
-          </p>
-
-          <div class="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href="#demos" class="btn-scale inline-flex items-center justify-center gap-2 rounded-full bg-neon-500 hover:bg-neon-400 px-7 py-4 text-sm font-semibold uppercase tracking-wide text-navy-950 shadow-xl shadow-neon-500/25">
-              <i data-lucide="play-circle" class="h-5 w-5"></i>
-              Listen to Demos
-            </a>
-            <a href="https://wa.me/2348037924679?text=Hi%20Victor%2C%20I%27d%20like%20to%20book%20a%20voiceover%20session."
-               target="_blank" rel="noopener"
-               class="btn-scale inline-flex items-center justify-center gap-2 rounded-full border border-neon-400/40 hover:border-neon-300 bg-white/[0.02] hover:bg-white/[0.06] px-7 py-4 text-sm font-semibold uppercase tracking-wide text-bone">
-              <i data-lucide="message-circle" class="h-5 w-5 text-neon-400"></i>
-              Book Victor Now
-            </a>
-          </div>
-
-          <div class="mt-12 flex items-center gap-6 text-bone/50 text-xs uppercase tracking-widest">
-            <span class="flex items-center gap-2"><i data-lucide="globe" class="h-4 w-4 text-neon-500"></i>Global delivery</span>
-            <span class="h-4 w-px bg-bone/15"></span>
-            <span class="flex items-center gap-2"><i data-lucide="clock" class="h-4 w-4 text-neon-500"></i>48hr turnaround</span>
-          </div>
+  <main>
+    <section id="home" class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-neon-500/20 blur-[140px]"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <p class="inline-flex items-center gap-2 rounded-full border border-neon-500/30 px-4 py-2 text-xs uppercase tracking-[.18em] text-neon-300"><span class="h-2 w-2 rounded-full bg-mint-400"></span>Professional voiceover artist</p>
+          <h1 class="mt-7 font-display text-6xl leading-[.98] sm:text-7xl lg:text-8xl">Voice Of <span class="block italic text-neon-300">Victor</span></h1>
+          <p class="mt-5 font-display text-2xl italic text-neon-300/90">Bringing words to life.</p>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-bone/65 sm:text-lg">From compelling commercials and narration to vibrant jingles and character performances, hear the voice behind the story.</p>
+          <a href="#samples" class="mt-8 inline-flex items-center gap-2 rounded-full bg-neon-500 px-6 py-3.5 font-semibold text-navy-950 hover:bg-neon-300"><i data-lucide="headphones" class="h-5 w-5"></i>Listen to voice samples</a>
+          <p class="mt-4 text-xs text-bone/40">Choose a sample and press play. Audio will not start until you do.</p>
         </div>
+        <div class="hidden justify-center lg:col-span-4 lg:flex"><div class="flex h-56 w-56 items-center justify-center rounded-full glass"><i data-lucide="mic-2" class="h-24 w-24 text-neon-300"></i></div></div>
+      </div>
+    </section>
 
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative h-72 w-72 sm:h-96 sm:w-96 flex items-center justify-center">
-            <div class="absolute inset-0 rounded-full border border-neon-500/20"></div>
-            <div class="absolute inset-6 rounded-full border border-dashed border-neon-500/25 spin-slow"></div>
-            <div class="absolute inset-0 rounded-full bg-neon-500/10 blur-3xl breathe"></div>
+    <section id="samples" class="border-y border-neon-500/10 bg-white/[.015] py-20 sm:py-28">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs uppercase tracking-[.25em] text-neon-400">The demo reel</p>
+          <h2 class="mt-3 font-display text-4xl sm:text-5xl">Hear the range</h2>
+          <p class="mt-4 leading-relaxed text-bone/60">Real recordings from the booth. Select a category or play any sample below.</p>
+        </div>
+        <div id="filters" class="mt-8 flex flex-wrap gap-2" aria-label="Filter samples by category"></div>
+        <div id="demo-list" class="mt-6 space-y-3" aria-live="polite"></div>
+        <p id="player-status" class="mt-4 min-h-5 text-sm text-bone/50" role="status"></p>
+      </div>
+    </section>
 
-            <div class="relative flex h-40 w-40 sm:h-52 sm:w-52 items-center justify-center rounded-full glass shadow-2xl shadow-black/50">
-              <i data-lucide="mic" class="h-16 w-16 sm:h-20 sm:w-20 text-neon-300"></i>
-            </div>
-
-            <div class="wave-bars absolute -bottom-2 sm:bottom-2 left-1/2 -translate-x-1/2 h-14 items-end" aria-hidden="true">
-              <span class="bar h-4" style="animation-delay:0s"></span>
-              <span class="bar h-8" style="animation-delay:.1s"></span>
-              <span class="bar h-12" style="animation-delay:.2s"></span>
-              <span class="bar h-6" style="animation-delay:.3s"></span>
-              <span class="bar h-14" style="animation-delay:.4s"></span>
-              <span class="bar h-8" style="animation-delay:.5s"></span>
-              <span class="bar h-10" style="animation-delay:.6s"></span>
-              <span class="bar h-5" style="animation-delay:.7s"></span>
-              <span class="bar h-12" style="animation-delay:.8s"></span>
-              <span class="bar h-7" style="animation-delay:.9s"></span>
-            </div>
-          </div>
+    <section id="services" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <p class="text-xs uppercase tracking-[.25em] text-neon-400">What I do</p>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl">A voice for every story</h2>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Narration & documentaries</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Engaging, clear storytelling for documentaries, health content and more.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Commercials & jingles</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Memorable brand reads and energetic audio that connect with listeners.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Announcements</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Polished, confident delivery for programmes, events and public information.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voice acting</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Character, dramatic and expressive performances tailored to your script.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Voiceover contests</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Contest entries and showcase performances with a distinctive delivery.</p></article>
+          <article class="glass rounded-2xl p-6"><h3 class="font-display text-2xl">Custom projects</h3><p class="mt-2 text-sm leading-relaxed text-bone/55">Have a brief in mind? Let's find the right sound for it.</p></article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="mx-auto max-w-7xl px-6 lg:px-10"><div class="divider-wave"></div></div>
-
-  <!-- ============ SERVICES ============ -->
-  <section id="services" class="relative py-24 lg:py-32">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="max-w-2xl">
-        <span class="text-xs uppercase tracking-[0.25em] text-neon-400">What I record</span>
-        <h2 class="mt-4 font-display text-4xl sm:text-5xl text-bone">Every register a story needs</h2>
-        <p class="mt-4 text-bone/60 leading-relaxed">
-          Five core reads, one consistent standard — warm on the ear, precise on the timing, ready for broadcast.
-        </p>
-      </div>
-
-      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <article class="glass-card glass rounded-3xl p-8 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-500/10 border border-neon-500/25">
-              <i data-lucide="megaphone" class="h-5 w-5 text-neon-400"></i>
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-2xl text-bone">Commercials</h3>
-          <p class="mt-3 text-sm leading-relaxed text-bone/55">Punchy, persuasive reads built to sell — TV, radio and streaming spots that land the CTA.</p>
-        </article>
-
-        <article class="glass-card glass rounded-3xl p-8 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-500/10 border border-neon-500/25">
-              <i data-lucide="film" class="h-5 w-5 text-neon-400"></i>
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-2xl text-bone">Narration</h3>
-          <p class="mt-3 text-sm leading-relaxed text-bone/55">Documentary and explainer narration with pace and gravitas — guiding the viewer, never competing with them.</p>
-        </article>
-
-        <article class="glass-card glass rounded-3xl p-8 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-500/10 border border-neon-500/25">
-              <i data-lucide="book-open" class="h-5 w-5 text-neon-400"></i>
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-2xl text-bone">Audiobooks</h3>
-          <p class="mt-3 text-sm leading-relaxed text-bone/55">Long-form character and prose work — consistent tone across chapters, sessions and series.</p>
-        </article>
-
-        <article class="glass-card glass rounded-3xl p-8 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-500/10 border border-neon-500/25">
-              <i data-lucide="briefcase" class="h-5 w-5 text-neon-400"></i>
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-2xl text-bone">Corporate</h3>
-          <p class="mt-3 text-sm leading-relaxed text-bone/55">Training modules, IVR and internal comms delivered with clarity, trust and zero ambiguity.</p>
-        </article>
-
-        <article class="glass-card glass rounded-3xl p-8 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-500/10 border border-neon-500/25">
-              <i data-lucide="radio-tower" class="h-5 w-5 text-neon-400"></i>
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-2xl text-bone">Announcements</h3>
-          <p class="mt-3 text-sm leading-relaxed text-bone/55">Event, transit and on-air announcements — crisp diction that carries in any acoustic space.</p>
-        </article>
-
-        <article class="rounded-3xl p-8 relative overflow-hidden bg-gradient-to-br from-neon-500 to-neon-700 flex flex-col justify-between">
-          <div>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-950/20 border border-navy-950/20">
-              <i data-lucide="sparkles" class="h-5 w-5 text-navy-950"></i>
-            </span>
-            <h3 class="mt-6 font-display text-2xl text-navy-950">Need something else?</h3>
-            <p class="mt-3 text-sm leading-relaxed text-navy-950/75">E-learning, IVR, or a custom read — tell me the brief.</p>
-          </div>
-          <a href="#contact" class="btn-scale mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-navy-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-neon-300">
-            Start a brief <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-          </a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-7xl px-6 lg:px-10"><div class="divider-wave"></div></div>
-
-  <!-- ============ DEMOS ============ -->
-  <section id="demos" class="relative py-24 lg:py-32">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-        <div class="max-w-xl">
-          <span class="text-xs uppercase tracking-[0.25em] text-neon-400">Reel</span>
-          <h2 class="mt-4 font-display text-4xl sm:text-5xl text-bone">Hear the range</h2>
-        </div>
-        <p class="text-sm text-bone/45 max-w-sm">Tap a track to preview the read. Drop your own MP3s into each player's source to go live.</p>
-      </div>
-
-      <div id="demo-list" class="mt-14 space-y-4"></div>
-    </div>
-  </section>
-
-  <!-- ============ TONE BANNER ============ -->
-  <section id="tone" class="relative py-28 lg:py-36 overflow-hidden border-y border-neon-500/15">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(157,92,255,0.10),transparent_65%)]"></div>
-    <div class="grain"></div>
-
-    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 text-center">
-      <span class="text-xs uppercase tracking-[0.3em] text-neon-400">The instrument</span>
-
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-        <span class="font-display italic text-4xl sm:text-6xl lg:text-7xl text-bone">Deep</span>
-        <span class="text-neon-500 text-3xl font-light">|</span>
-        <span class="font-display italic text-4xl sm:text-6xl lg:text-7xl text-gradient-neon">Clear</span>
-        <span class="text-neon-500 text-3xl font-light">|</span>
-        <span class="font-display italic text-4xl sm:text-6xl lg:text-7xl text-bone">Impactful</span>
-      </div>
-
-      <p class="mt-8 text-sm sm:text-base uppercase tracking-[0.35em] text-bone/50">
-        Modern sound <span class="text-neon-500 mx-2">•</span> Global appeal <span class="text-neon-500 mx-2">•</span> Timeless delivery
-      </p>
-
-      <div class="mt-16 overflow-hidden">
-        <div class="marquee-track gap-8 opacity-40">
-          <div class="wave-bars h-10 items-end" aria-hidden="true">
-            <span class="bar h-3"></span><span class="bar h-7"></span><span class="bar h-4"></span><span class="bar h-9"></span><span class="bar h-5"></span><span class="bar h-10"></span><span class="bar h-3"></span><span class="bar h-8"></span><span class="bar h-6"></span><span class="bar h-4"></span><span class="bar h-9"></span><span class="bar h-5"></span><span class="bar h-3"></span><span class="bar h-7"></span><span class="bar h-10"></span><span class="bar h-4"></span><span class="bar h-8"></span><span class="bar h-6"></span><span class="bar h-3"></span><span class="bar h-9"></span>
-          </div>
-          <div class="wave-bars h-10 items-end" aria-hidden="true">
-            <span class="bar h-3"></span><span class="bar h-7"></span><span class="bar h-4"></span><span class="bar h-9"></span><span class="bar h-5"></span><span class="bar h-10"></span><span class="bar h-3"></span><span class="bar h-8"></span><span class="bar h-6"></span><span class="bar h-4"></span><span class="bar h-9"></span><span class="bar h-5"></span><span class="bar h-3"></span><span class="bar h-7"></span><span class="bar h-10"></span><span class="bar h-4"></span><span class="bar h-8"></span><span class="bar h-6"></span><span class="bar h-3"></span><span class="bar h-9"></span>
-          </div>
+    <section id="contact" class="border-t border-neon-500/10 bg-white/[.015] py-20 text-center sm:py-24">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <p class="text-xs uppercase tracking-[.25em] text-neon-400">Get in touch</p>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl">Let's give your project a voice.</h2>
+        <p class="mx-auto mt-4 max-w-xl text-bone/60">Ready to start? Contact Victor to discuss your script, style and timeline.</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a class="rounded-full bg-neon-500 px-6 py-3 font-semibold text-navy-950 hover:bg-neon-300" href="https://wa.me/2348037924679" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="rounded-full border border-neon-400/40 px-6 py-3 font-semibold hover:border-neon-300" href="mailto:vicmasmedia@gmail.com">Email Victor</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ============ CONTACT / BOOKING ============ -->
-  <section id="contact" class="relative py-24 lg:py-32">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="grid lg:grid-cols-12 gap-14">
+  <footer class="py-8 text-center text-xs text-bone/40">© <span id="year"></span> Voice Of Victor · Bringing words to life.</footer>
 
-        <div class="lg:col-span-5">
-          <span class="text-xs uppercase tracking-[0.25em] text-neon-400">Get in touch</span>
-          <h2 class="mt-4 font-display text-4xl sm:text-5xl text-bone">Let's record<br/>something real.</h2>
-          <p class="mt-5 text-bone/60 leading-relaxed max-w-md">
-            Send a brief or just say hello — most bookings are confirmed same-day, sessions delivered within 48 hours.
-          </p>
-
-          <div class="mt-10 space-y-3">
-            <button onclick="copyToClipboard('+2348037924679', this)" class="quick-contact w-full btn-scale flex items-center justify-between rounded-2xl glass px-5 py-4 text-left hover:border-neon-400/50">
-              <span class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neon-500/10 border border-neon-500/25">
-                  <i data-lucide="phone" class="h-4 w-4 text-neon-400"></i>
-                </span>
-                <span>
-                  <span class="block text-[11px] uppercase tracking-widest text-bone/40">WhatsApp / Phone</span>
-                  <span class="block text-sm text-bone">+234 803 792 4679</span>
-                </span>
-              </span>
-              <span class="copy-label text-[11px] uppercase tracking-widest text-neon-400 flex items-center gap-1">
-                <i data-lucide="copy" class="h-3.5 w-3.5"></i>Copy
-              </span>
-            </button>
-
-            <button onclick="copyToClipboard('vicmasmedia@gmail.com', this)" class="quick-contact w-full btn-scale flex items-center justify-between rounded-2xl glass px-5 py-4 text-left hover:border-neon-400/50">
-              <span class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neon-500/10 border border-neon-500/25">
-                  <i data-lucide="mail" class="h-4 w-4 text-neon-400"></i>
-                </span>
-                <span>
-                  <span class="block text-[11px] uppercase tracking-widest text-bone/40">Email</span>
-                  <span class="block text-sm text-bone">vicmasmedia@gmail.com</span>
-                </span>
-              </span>
-              <span class="copy-label text-[11px] uppercase tracking-widest text-neon-400 flex items-center gap-1">
-                <i data-lucide="copy" class="h-3.5 w-3.5"></i>Copy
-              </span>
-            </button>
-
-            <div class="flex gap-3 pt-2">
-              <a href="https://wa.me/2348037924679" target="_blank" rel="noopener" class="btn-scale flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-neon-500 hover:bg-neon-400 px-5 py-3.5 text-sm font-semibold text-navy-950">
-                <i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp
-              </a>
-              <a href="mailto:vicmasmedia@gmail.com" class="btn-scale flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-neon-400/40 hover:border-neon-300 px-5 py-3.5 text-sm font-semibold text-bone">
-                <i data-lucide="send" class="h-4 w-4 text-neon-400"></i> Email
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <form id="booking-form" class="glass rounded-3xl p-7 sm:p-9 space-y-5">
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label for="name" class="block text-[11px] uppercase tracking-widest text-bone/45 mb-2">Your name</label>
-                <input id="name" name="name" type="text" required placeholder="Full name"
-                  class="w-full rounded-xl border border-bone/10 px-4 py-3 text-sm text-bone placeholder:text-bone/30 focus:border-neon-400 outline-none transition-colors" />
-              </div>
-              <div>
-                <label for="email" class="block text-[11px] uppercase tracking-widest text-bone/45 mb-2">Your email</label>
-                <input id="email" name="email" type="email" required placeholder="you@company.com"
-                  class="w-full rounded-xl border border-bone/10 px-4 py-3 text-sm text-bone placeholder:text-bone/30 focus:border-neon-400 outline-none transition-colors" />
-              </div>
-            </div>
-
-            <div>
-              <label for="project-type" class="block text-[11px] uppercase tracking-widest text-bone/45 mb-2">Project type</label>
-              <select id="project-type" name="project-type"
-                class="w-full rounded-xl border border-bone/10 bg-navy-900 px-4 py-3 text-sm text-bone focus:border-neon-400 outline-none transition-colors">
-                <option>Commercial</option>
-                <option>Narration</option>
-                <option>Audiobook</option>
-                <option>Corporate</option>
-                <option>Announcement</option>
-                <option>Something else</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="message" class="block text-[11px] uppercase tracking-widest text-bone/45 mb-2">Tell me about the project</label>
-              <textarea id="message" name="message" rows="4" required placeholder="Script length, tone, deadline, where it will air..."
-                class="w-full rounded-xl border border-bone/10 px-4 py-3 text-sm text-bone placeholder:text-bone/30 focus:border-neon-400 outline-none transition-colors resize-none"></textarea>
-            </div>
-
-            <button type="submit" class="btn-scale w-full inline-flex items-center justify-center gap-2 rounded-full bg-neon-500 hover:bg-neon-400 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-navy-950">
-              <i data-lucide="mic" class="h-4 w-4"></i>
-              Send Booking Inquiry
-            </button>
-            <p id="form-note" class="text-center text-xs text-bone/35">Opens your email client, addressed to vicmasmedia@gmail.com.</p>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="relative border-t border-neon-500/10 py-12">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-neon-500/40">
-          <i data-lucide="mic-2" class="h-3.5 w-3.5 text-neon-400"></i>
-        </span>
-        <span class="font-display text-sm tracking-[0.18em] uppercase text-bone/70">Voice Of Victor</span>
-      </div>
-      <p class="text-xs text-bone/35">© <span id="year"></span> Voice Of Victor. Bringing words to life.</p>
-      <div class="flex items-center gap-4 text-bone/40">
-        <a href="tel:+2348037924679" class="hover:text-neon-400 transition-colors" aria-label="Call"><i data-lucide="phone" class="h-4 w-4"></i></a>
-        <a href="mailto:vicmasmedia@gmail.com" class="hover:text-neon-400 transition-colors" aria-label="Email"><i data-lucide="mail" class="h-4 w-4"></i></a>
-        <a href="https://wa.me/2348037924679" target="_blank" rel="noopener" class="hover:text-neon-400 transition-colors" aria-label="WhatsApp"><i data-lucide="message-circle" class="h-4 w-4"></i></a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============ FLOATING STICKY CONTACT ============ -->
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-    <div id="fab-menu" class="hidden flex-col gap-3 items-end">
-      <a href="https://wa.me/2348037924679?text=Hi%20Victor%2C%20I%27d%20like%20to%20book%20a%20voiceover%20session."
-         target="_blank" rel="noopener"
-         class="btn-scale flex items-center gap-3 rounded-full glass pl-4 pr-2 py-2 text-sm text-bone hover:border-neon-400/50">
-        WhatsApp
-        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-neon-500 text-navy-950"><i data-lucide="message-circle" class="h-4 w-4"></i></span>
-      </a>
-      <a href="mailto:vicmasmedia@gmail.com"
-         class="btn-scale flex items-center gap-3 rounded-full glass pl-4 pr-2 py-2 text-sm text-bone hover:border-neon-400/50">
-        Email
-        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-neon-500 text-navy-950"><i data-lucide="mail" class="h-4 w-4"></i></span>
-      </a>
-    </div>
-    <button id="fab-toggle" aria-label="Quick contact" class="btn-scale flex h-14 w-14 items-center justify-center rounded-full bg-neon-500 hover:bg-neon-400 text-navy-950 shadow-2xl shadow-neon-500/30">
-      <i data-lucide="phone-call" class="h-5 w-5"></i>
-    </button>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 rounded-full bg-navy-800 border border-neon-500/40 px-5 py-3 text-sm text-bone shadow-2xl">
-    <i data-lucide="check-circle-2" class="h-4 w-4 text-neon-400"></i>
-    <span id="toast-text">Copied</span>
-  </div>
-
-<script>
-  lucide.createIcons();
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // ---------- Demo player cards ----------
-  const demos = [
-    { title: "Global Tech Launch", tag: "Commercial", time: "0:32", desc: "High-energy product spot — bold, brisk, brand-forward." },
-    { title: "Wildlife Documentary", tag: "Narration", time: "1:04", desc: "Measured, cinematic pacing for a nature feature." },
-    { title: "The Long Road Home", tag: "Audiobook", time: "2:18", desc: "Warm literary fiction narration, character-driven." },
-    { title: "Onboarding Module 3", tag: "Corporate", time: "0:47", desc: "Clear, friendly instructional tone for e-learning." },
-    { title: "Terminal 2 Boarding", tag: "Announcement", time: "0:15", desc: "Crisp, authoritative public-address delivery." },
-  ];
-
-  const list = document.getElementById('demo-list');
-  demos.forEach((d, i) => {
-    const bars = Array.from({length: 24}, (_, j) => {
-      const h = 8 + Math.round(Math.sin(j * 1.3 + i) * 6 + 8);
-      return `<span class="bar" style="height:${Math.max(6,h)}px; animation-delay:${(j*0.06).toFixed(2)}s"></span>`;
-    }).join('');
-
-    const card = document.createElement('div');
-    card.className = "glass-card glass rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5";
-    card.innerHTML = `
-      <button class="play-btn shrink-0 flex h-14 w-14 items-center justify-center rounded-full bg-neon-500 hover:bg-neon-400 text-navy-950 btn-scale" aria-label="Play ${d.title}" data-index="${i}">
-        <i data-lucide="play" class="play-icon h-5 w-5 translate-x-[1px]"></i>
-      </button>
-
-      <div class="flex-1 min-w-0">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 class="font-display text-lg text-bone truncate">${d.title}</h3>
-          <span class="text-[10px] uppercase tracking-widest text-neon-400 border border-neon-500/30 rounded-full px-2 py-0.5">${d.tag}</span>
-        </div>
-        <p class="mt-1 text-xs text-bone/45 truncate">${d.desc}</p>
-
-        <div class="mt-3 flex items-center gap-3">
-          <div class="wave-bars paused h-8 items-end flex-1 overflow-hidden" aria-hidden="true">${bars}</div>
-          <span class="text-[11px] tabular-nums text-bone/40 shrink-0">${d.time}</span>
-        </div>
-      </div>
-    `;
-    list.appendChild(card);
-  });
-
-  lucide.createIcons();
-
-  // demo play/pause toggle (visual only — wire real <audio> src per card as needed)
-  let activePlayer = null;
-  document.querySelectorAll('.play-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.glass-card');
-      const waveEl = card.querySelector('.wave-bars');
-      const icon = card.querySelector('.play-icon');
-      const isPlaying = !waveEl.classList.contains('paused');
-
-      if (activePlayer && activePlayer !== card) {
-        activePlayer.querySelector('.wave-bars').classList.add('paused');
-        activePlayer.querySelector('.play-icon').setAttribute('data-lucide', 'play');
-        lucide.createIcons();
-      }
-
-      if (isPlaying) {
-        waveEl.classList.add('paused');
-        icon.setAttribute('data-lucide', 'play');
-        activePlayer = null;
-      } else {
-        waveEl.classList.remove('paused');
-        icon.setAttribute('data-lucide', 'pause');
-        activePlayer = card;
-      }
-      lucide.createIcons();
-    });
-  });
-
-  // ---------- Copy to clipboard ----------
-  function copyToClipboard(text, el) {
-    navigator.clipboard.writeText(text).then(() => {
-      showToast('Copied "' + text + '"');
-      const label = el.querySelector('.copy-label');
-      if (label) {
-        const original = label.innerHTML;
-        label.innerHTML = '<i data-lucide="check" class="h-3.5 w-3.5"></i>Copied';
-        lucide.createIcons();
-        setTimeout(() => { label.innerHTML = original; lucide.createIcons(); }, 1800);
-      }
-    }).catch(() => showToast('Copy failed — long-press to copy manually'));
-  }
-
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toast-text').textContent = msg;
-    toast.classList.remove('hidden');
-    toast.classList.add('flex');
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => {
-      toast.classList.add('hidden');
-      toast.classList.remove('flex');
-    }, 2200);
-  }
-
-  // ---------- FAB menu ----------
-  const fabToggle = document.getElementById('fab-toggle');
-  const fabMenu = document.getElementById('fab-menu');
-  fabToggle.addEventListener('click', () => {
-    const isHidden = fabMenu.classList.contains('hidden');
-    if (isHidden) {
-      fabMenu.classList.remove('hidden');
-      fabMenu.classList.add('flex');
-    } else {
-      fabMenu.classList.add('hidden');
-      fabMenu.classList.remove('flex');
-    }
-    fabToggle.querySelector('i').setAttribute('data-lucide', isHidden ? 'x' : 'phone-call');
+  <script>
     lucide.createIcons();
-  });
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-  // ---------- Booking form -> mailto ----------
-  document.getElementById('booking-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const type = document.getElementById('project-type').value;
-    const message = document.getElementById('message').value.trim();
+    // Files are in the repository root. Audio intentionally waits for a visitor to press play.
+    const demos = [
+      { title: 'Abeokuta City', category: 'Vocal Documentary', file: 'Abeokuta%20City.mp3' },
+      { title: 'Attraction', category: 'Jingle', file: 'Attraction%20_141836298.mp3' },
+      { title: 'Guinness Commercial', category: 'Commercial', file: 'Guinness%20Commercial%20_1.mp3' },
+      { title: 'One Night with the King', category: 'Voice Acting', file: 'One%20night%20with%20the%20King.mp3' },
+      { title: 'Programme Announcer', category: 'Announcements', file: 'Programme%20Announcer.mp3' },
+      { title: 'Voiceover Contest', category: 'Voiceover Contest', file: 'VOVContest_141620396.mp3' },
+      { title: 'Moments of Health', category: 'Narration', file: 'Victor_Moments_of_health.mp3' },
+      { title: 'English — Nigeria', category: 'Voiceover', file: 'Victor_Ogu_English_Nigeria.mp3' }
+    ];
 
-    const subject = encodeURIComponent(`Voiceover Booking Inquiry — ${type}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nProject type: ${type}\n\nProject details:\n${message}`
-    );
-    window.location.href = `mailto:vicmasmedia@gmail.com?subject=${subject}&body=${body}`;
-    showToast('Opening your email client…');
-  });
+    const list = document.getElementById('demo-list');
+    const filters = document.getElementById('filters');
+    const status = document.getElementById('player-status');
+    const players = [];
+    let activeFilter = 'All';
+    const categories = ['All', ...new Set(demos.map(demo => demo.category))];
 
-  // ---------- Hero SVG waveform bars (procedural) ----------
-  (function buildHeroWave(){
-    const svgNS = "http://www.w3.org/2000/svg";
-    const g = document.querySelector('.hero-wave g');
-    const bars = 90;
-    const width = 1200;
-    const gap = width / bars;
-    for (let i = 0; i < bars; i++) {
-      const rect = document.createElementNS(svgNS, 'rect');
-      const h = 20 + Math.abs(Math.sin(i * 0.4)) * 140 + Math.random() * 20;
-      rect.setAttribute('x', (i * gap).toFixed(2));
-      rect.setAttribute('y', (200 - h).toFixed(2));
-      rect.setAttribute('width', Math.max(2, gap * 0.55).toFixed(2));
-      rect.setAttribute('height', h.toFixed(2));
-      rect.setAttribute('rx', '2');
-      rect.style.animationDelay = (i * 0.03) + 's';
-      rect.style.animationDuration = (2 + Math.random()) + 's';
-      g.appendChild(rect);
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      return `${mins}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
     }
-  })();
-</script>
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(category => `
+        <button type="button" class="filter-btn rounded-full border px-4 py-2 text-xs font-medium transition-colors ${category === activeFilter ? 'border-neon-400 bg-neon-500/15 text-neon-300' : 'border-white/10 text-bone/60 hover:border-neon-400/50'}" data-filter="${category}" aria-pressed="${category === activeFilter}">${category}</button>
+      `).join('');
+      filters.querySelectorAll('.filter-btn').forEach(button => button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        renderFilters();
+        renderDemos();
+      }));
+    }
+
+    function renderDemos() {
+      list.innerHTML = '';
+      demos.forEach((demo, index) => {
+        if (activeFilter !== 'All' && demo.category !== activeFilter) return;
+        const card = document.createElement('article');
+        card.className = 'demo-card glass rounded-2xl p-4 sm:p-5';
+        card.innerHTML = `
+          <div class="flex items-center gap-4">
+            <button type="button" class="play-btn flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neon-500 text-navy-950 hover:bg-neon-300" aria-label="Play ${demo.title}"><i data-lucide="play" class="h-5 w-5"></i></button>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2"><h3 class="font-display text-xl">${demo.title}</h3><span class="rounded-full border border-neon-500/30 px-2.5 py-1 text-[10px] uppercase tracking-wider text-neon-300">${demo.category}</span></div>
+              <div class="mt-3 flex items-center gap-3"><input class="audio-progress h-1 min-w-0 flex-1 cursor-pointer" type="range" min="0" max="1000" value="0" aria-label="Seek ${demo.title}" /><span class="time-label w-24 shrink-0 text-right text-xs tabular-nums text-bone/45">0:00 / 0:00</span></div>
+              <p class="error-label mt-2 hidden text-xs text-rose-300">This audio could not be loaded. Please try again later.</p>
+            </div>
+          </div>
+        `;
+        const audio = new Audio(demo.file);
+        audio.preload = 'none';
+        audio.controls = false;
+        const playButton = card.querySelector('.play-btn');
+        const progress = card.querySelector('.audio-progress');
+        const timeLabel = card.querySelector('.time-label');
+        const errorLabel = card.querySelector('.error-label');
+        players[index] = { audio, card, playButton };
+
+        function updateTime() {
+          const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+          timeLabel.textContent = `${formatTime(audio.currentTime)} / ${formatTime(duration)}`;
+          progress.value = duration ? String(Math.round((audio.currentTime / duration) * 1000)) : '0';
+        }
+        audio.addEventListener('loadedmetadata', updateTime);
+        audio.addEventListener('timeupdate', updateTime);
+        audio.addEventListener('ended', () => {
+          playButton.innerHTML = '<i data-lucide="play" class="h-5 w-5"></i>';
+          playButton.setAttribute('aria-label', `Play ${demo.title}`);
+          card.classList.remove('ring-1', 'ring-neon-400/60');
+          status.textContent = `${demo.title} finished.`;
+          lucide.createIcons();
+        });
+        audio.addEventListener('error', () => {
+          errorLabel.classList.remove('hidden');
+          status.textContent = `Unable to load “${demo.title}”. Check the audio file and try again.`;
+        });
+        playButton.addEventListener('click', async () => {
+          if (!audio.paused) {
+            audio.pause();
+            return;
+          }
+          players.forEach(player => {
+            if (player && player.audio !== audio) {
+              player.audio.pause();
+              player.playButton.innerHTML = '<i data-lucide="play" class="h-5 w-5"></i>';
+              player.playButton.setAttribute('aria-label', `Play ${player.card.querySelector('h3').textContent}`);
+              player.card.classList.remove('ring-1', 'ring-neon-400/60');
+            }
+          });
+          try {
+            await audio.play();
+            playButton.innerHTML = '<i data-lucide="pause" class="h-5 w-5"></i>';
+            playButton.setAttribute('aria-label', `Pause ${demo.title}`);
+            card.classList.add('ring-1', 'ring-neon-400/60');
+            status.textContent = `Now playing: ${demo.title}`;
+            lucide.createIcons();
+          } catch (error) {
+            status.textContent = `Could not play “${demo.title}”. Please try again.`;
+          }
+        });
+        audio.addEventListener('pause', () => {
+          if (audio.ended) return;
+          playButton.innerHTML = '<i data-lucide="play" class="h-5 w-5"></i>';
+          playButton.setAttribute('aria-label', `Play ${demo.title}`);
+          card.classList.remove('ring-1', 'ring-neon-400/60');
+          lucide.createIcons();
+        });
+        progress.addEventListener('input', () => {
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+            updateTime();
+          }
+        });
+        list.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    renderFilters();
+    renderDemos();
+  </script>
 </body>
 </html>
